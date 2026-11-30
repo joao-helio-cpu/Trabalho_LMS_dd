@@ -1,10 +1,9 @@
-// ===== Dados =====
-// Os dados ficam na memória da página (somem ao recarregar).
+// -Dados
 let consultas = [];
 let editandoId = null; // guarda o id da consulta que está sendo editada (null = nova consulta)
-let mensagemModelo = "Olá, [nome]! Sua consulta na Casa Rosa é [especialidade], dia [data] às [hora].";
+let mensagemModelo = "Olá, [nome]! Sua consulta na Casa Rosa de [especialidade] é dia [data] às [hora].";
 
-// Lê o arquivo dados.json com fetch (async/await)
+// essa função lê o arquivo dados com fetch (async/await)
 async function carregarDados() {
   try {
     let resposta = await fetch("dados.json");
@@ -19,12 +18,12 @@ async function carregarDados() {
 
 carregarDados();
 
-// ===== Funções de ajuda =====
+// -funções de ajuda
 function pegar(id) {
   return document.getElementById(id);
 }
 
-// transforma 2026-11-25 em 25/11/2026
+// transforma data no padrão brasileiro
 function formatarData(data) {
   let partes = data.split("-");
   return partes[2] + "/" + partes[1] + "/" + partes[0];
@@ -48,7 +47,7 @@ function classeStatus(status) {
   return status.toLowerCase().replace("í", "i");
 }
 
-// ===== Login =====
+// Login e sair do sistema
 function entrar() {
   let usuario = pegar("usuario").value;
   let senha = pegar("senha").value;
@@ -70,7 +69,7 @@ function sair() {
   pegar("senha").value = "";
 }
 
-// ===== Trocar de página =====
+// mudar de paginaa
 function mostrarPagina(nome) {
   pegar("pagina-agenda").style.display = "none";
   pegar("pagina-lembretes").style.display = "none";
@@ -85,7 +84,7 @@ function mostrarPagina(nome) {
   }
 }
 
-// ===== Agenda =====
+// agenda
 function mostrarAgenda() {
   let filtro = pegar("filtro-status").value;
   let html = "";
@@ -98,6 +97,7 @@ function mostrarAgenda() {
     return -1;
   });
 
+  // filtro
   for (let i = 0; i < consultas.length; i++) {
     let c = consultas[i];
 
@@ -134,7 +134,7 @@ function excluirConsulta(id) {
   }
 }
 
-// ===== Formulário (nova consulta e editar consulta) =====
+// formulário (nova consulta e editar consulta)
 function salvarConsulta() {
   let nome = pegar("nome").value;
   let telefone = pegar("telefone").value;
@@ -228,7 +228,7 @@ function limparFormulario() {
   pegar("erro-form").innerHTML = "";
 }
 
-// ===== Lembretes =====
+// lembretes 
 function mostrarLembretes() {
   let html = "";
 

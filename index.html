@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Casa Rosa - Agenda</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- LOGIN -->
+  <section id="login">
+    <h1>Casa Rosa</h1>
+    <p>Agenda da Casa da Mulher</p>
+
+    <div class="caixa">
+      <h2>Entrar no sistema</h2>
+      <label>Usuário</label>
+      <input id="usuario" type="text" placeholder="maria">
+
+      <label>Senha</label>
+      <input id="senha" type="password" placeholder="123456">
+
+      <p id="erro-login" class="erro"></p>
+      <button onclick="entrar()">Entrar</button>
+    </div>
+  </section>
+
+  <!-- SISTEMA (aparece depois do login) -->
+  <div id="sistema">
+
+    <header>
+      <h2>Casa Rosa</h2>
+      <nav>
+        <button onclick="mostrarPagina('agenda')">Agenda</button>
+        <button onclick="mostrarPagina('lembretes')">Lembretes</button>
+        <button onclick="sair()">Sair</button>
+      </nav>
+    </header>
+
+    <main>
+
+      <!-- AGENDA (formulário + lista na mesma página) -->
+      <section id="pagina-agenda">
+        <h1>Agenda</h1>
+
+        <!-- Formulário: serve para cadastrar e para editar -->
+        <div class="caixa caixa-larga">
+          <h2 id="titulo-form">Nova consulta</h2>
+
+          <div class="linha">
+            <div class="campo">
+              <label>Nome da paciente *</label>
+              <input id="nome" type="text">
+            </div>
+            <div class="campo">
+              <label>Telefone *</label>
+              <input id="telefone" type="text" placeholder="(88) 99999-0000">
+            </div>
+          </div>
+
+          <div class="linha">
+            <div class="campo">
+              <label>Especialidade *</label>
+              <select id="especialidade">
+                <option>Pré-natal</option>
+                <option>Ultrassom</option>
+                <option>Inserção de implanon</option>
+                <option>Exame preventivo</option>
+                <option>Fisioterapia</option>
+                <option>Ginecologista</option>
+                <option>Psicólogo(a)</option>
+                <option>Hidroginástica</option>
+                <option>Grupo de fibromialgia</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label>Status</label>
+              <select id="status">
+                <option>Agendada</option>
+                <option>Reagendada</option>
+                <option>Cancelada</option>
+                <option>Concluída</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="linha">
+            <div class="campo">
+              <label>Data *</label>
+              <input id="data" type="date">
+            </div>
+            <div class="campo">
+              <label>Hora *</label>
+              <input id="hora" type="time">
+            </div>
+          </div>
+
+          <label>Observação</label>
+          <textarea id="obs" rows="2"></textarea>
+
+          <p id="erro-form" class="erro"></p>
+          <button id="btn-salvar" onclick="salvarConsulta()">Salvar consulta</button>
+          <button id="btn-cancelar-edicao" onclick="limparFormulario()">Cancelar edição</button>
+        </div>
+
+        <!-- Lista de consultas -->
+        <h2>Consultas</h2>
+        <label>Filtrar por status</label>
+        <select id="filtro-status" onchange="mostrarAgenda()">
+          <option value="">Todos</option>
+          <option value="Agendada">Agendada</option>
+          <option value="Reagendada">Reagendada</option>
+          <option value="Cancelada">Cancelada</option>
+          <option value="Concluída">Concluída</option>
+        </select>
+
+        <div class="tabela-box">
+          <table>
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Hora</th>
+                <th>Paciente</th>
+                <th>Telefone</th>
+                <th>Especialidade</th>
+                <th>Status</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="tabela-agenda"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- LEMBRETES -->
+      <section id="pagina-lembretes">
+        <h1>Lembretes</h1>
+        <p>Consultas agendadas ou reagendadas. Clique em "Enviar lembrete" para ver a mensagem.</p>
+
+        <div class="tabela-box">
+          <table>
+            <thead>
+              <tr>
+                <th>Paciente</th>
+                <th>Consulta</th>
+                <th>Lembrete</th>
+              </tr>
+            </thead>
+            <tbody id="tabela-lembretes"></tbody>
+          </table>
+        </div>
+
+        <div id="mensagem" class="caixa"></div>
+      </section>
+
+    </main>
+
+    <footer>
+      <p>Casa Rosa - Agenda da Casa da Mulher</p>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

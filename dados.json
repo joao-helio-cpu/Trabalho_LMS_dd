@@ -1,0 +1,55 @@
+{
+  "mensagem": "Olá, [nome]! Sua consulta na Casa Rosa é [especialidade], dia [data] às [hora]. Você consegue confirmar presença?",
+  "consultas": [
+    {
+      "id": 1,
+      "nome": "Maria Souza",
+      "telefone": "(88) 99999-0000",
+      "especialidade": "Exame preventivo",
+      "data": "2026-11-25",
+      "hora": "08:00",
+      "obs": "",
+      "status": "Agendada"
+    },
+    {
+      "id": 2,
+      "nome": "Ana Lima",
+      "telefone": "(88) 98888-1111",
+      "especialidade": "Pré-natal",
+      "data": "2026-11-26",
+      "hora": "09:00",
+      "obs": "Primeira consulta",
+      "status": "Agendada"
+    },
+    {
+      "id": 3,
+      "nome": "Joana Alves",
+      "telefone": "(88) 97777-2222",
+      "especialidade": "Fisioterapia",
+      "data": "2026-11-27",
+      "hora": "14:00",
+      "obs": "",
+      "status": "Cancelada"
+    },
+    {
+      "id": 4,
+      "nome": "Carla Mendes",
+      "telefone": "(88) 96666-3333",
+      "especialidade": "Ultrassom",
+      "data": "2026-11-23",
+      "hora": "10:00",
+      "obs": "",
+      "status": "Concluída"
+    },
+    {
+      "id": 5,
+      "nome": "Lúcia Rocha",
+      "telefone": "(88) 95555-4444",
+      "especialidade": "Ginecologista",
+      "data": "2026-11-30",
+      "hora": "15:00",
+      "obs": "Remarcada a pedido da paciente",
+      "status": "Reagendada"
+    }
+  ]
+}

@@ -261,5 +261,17 @@ function enviarLembrete(id) {
   texto = texto.replace("[data]", formatarData(c.data));
   texto = texto.replace("[hora]", c.hora);
 
-  pegar("mensagem").innerHTML = "<b>Mensagem para " + c.telefone + ":</b><br>" + texto;
+  // deixa só os numeros do telefone e coloca o 55 (Brasil) se faltar
+  let numero = c.telefone.replace(/\D/g, "");
+  if (numero.indexOf("55") !== 0) {
+    numero = "55" + numero;
+  }
+
+  // link do Zap com a mensagem pronta
+  let link = "https://wa.me/" + numero + "?text=" + encodeURIComponent(texto);
+
+  let html = "<b>Mensagem para " + c.telefone + ":</b><br>" + texto;
+  html += "<br><br><a href='" + link + "' target='_blank'>Abrir no WhatsApp</a>";
+
+  pegar("mensagem").innerHTML = html;
 }
